@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam Library Value Calculator - Cost per hour in INR</title>
+<meta name="description" content="See what your Steam library is worth in rupees, which games gave you the best and worst value per hour, and how much money is sitting unplayed in your backlog.">
+<link rel="canonical" href="{{BASE_URL}}/calculator">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0c0f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steam Game Recommender">
+<meta property="og:title" content="Steam Library Value Calculator - Cost per hour in INR">
+<meta property="og:description" content="What is your Steam library worth, and which games were worth the money?">
+<meta property="og:url" content="{{BASE_URL}}/calculator">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/static/style.css?v=12">
+<script src="/static/boot.js?v=13"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{HEADER}}
+<main id="main">
+<section class="calc-hero"><div class="wrap">
+  <h1 class="display sm" id="h1">Steam library value calculator</h1>
+  <p class="lead" data-only="anon">Find out what your Steam library is worth in rupees, which games cost you the least per hour, and how much money is sitting in games you never opened. Sign in through Steam and we do the maths from your public game list.</p>
+  <p class="lead" data-only="user" id="c-lead">Counting up your library&hellip;</p>
+  <div class="cta" data-only="anon"><a class="btn" href="/auth/login">Sign in through Steam <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h12m-5-5l5 5-5 5"/></svg></a></div>
+  <ul class="facts" data-only="anon"><li><b>Free</b>, no ads</li><li><b>Public game list</b> only</li><li><b>Never</b> your password</li></ul>
+</div></section>
+
+<section class="blk calc-pitch" data-only="anon"><div class="wrap">
+  <h2 class="h2">What you will see</h2>
+  <ul class="pitch">
+    <li><b>Library value</b><span>Full price, and what it would cost at today&rsquo;s Steam India prices.</span></li>
+    <li><b>Cost per hour</b><span>Your best and worst value games, ranked.</span></li>
+    <li><b>Backlog worth</b><span>The rupees tied up in games you never played.</span></li>
+  </ul>
+</div></section>
+
+<section class="calc" data-only="user" aria-label="Your library value"><div class="wrap">
+  <div id="c-msg" role="alert"></div>
+  <div id="c-body">
+    <div class="stats tiles" id="tiles">
+      <div class="stat money"><b id="t-full">&nbsp;</b><span>library value at full price</span></div>
+      <div class="stat money"><b id="t-now">&nbsp;</b><span>worth at today&rsquo;s prices</span></div>
+      <div class="stat"><b id="t-hours">&nbsp;</b><span>hours played</span></div>
+      <div class="stat money"><b id="t-cph">&nbsp;</b><span>per hour played</span></div>
+      <div class="stat"><b id="t-never">&nbsp;</b><span>of games never played</span></div>
+      <div class="stat money"><b id="t-avg">&nbsp;</b><span>average price per game</span></div>
+    </div>
+    <p class="statnote" id="c-note">&nbsp;</p>
+
+    <div class="two even">
+      <div class="panel" aria-labelledby="h-tag">
+        <h2 id="h-tag">Where your money went</h2>
+        <p class="note" id="tag-sum">&nbsp;</p>
+        <ul class="bars money-bars" id="tag-bars"></ul>
+        <p class="fine">A game&rsquo;s full price is split evenly across its top 3 tags (meta tags like Singleplayer are skipped).</p>
+      </div>
+      <div class="panel" aria-labelledby="h-back">
+        <h2 id="h-back">Backlog worth</h2>
+        <p class="big" id="backlog">&nbsp;</p>
+        <p class="note" id="backlog-sub">&nbsp;</p>
+        <p class="fine">Full price of owned games with zero hours played. Free and delisted games are not counted.</p>
+      </div>
+    </div>
+
+    <div class="two even">
+      <div class="panel" aria-labelledby="h-best">
+        <h2 id="h-best">Best value</h2>
+        <p class="note">Lowest rupees per hour, played 2 hours or more.</p>
+        <ol class="rank" id="best"></ol>
+      </div>
+      <div class="panel" aria-labelledby="h-worst">
+        <h2 id="h-worst">Worst value</h2>
+        <p class="note">Highest rupees per hour among games you have played.</p>
+        <ol class="rank" id="worst"></ol>
+      </div>
+    </div>
+
+    <div class="tablebar">
+      <h2 id="h-all">All your games</h2>
+      <div class="tools">
+        <div class="search"><label for="q">Search games</label><input id="q" type="search" autocomplete="off" placeholder="Search by name" aria-controls="rows"></div>
+        <div class="search sortm"><label for="sm">Sort by</label><select id="sm" class="pill">
+          <option value="name:ascending">Game A-Z</option><option value="hours:descending">Most hours</option><option value="price_full:descending">Highest full price</option><option value="cost_per_hour:ascending">Lowest &#8377;/hour</option><option value="cost_per_hour:descending">Highest &#8377;/hour</option></select></div>
+      </div>
+    </div>
+    <p class="note" id="t-count" role="status" aria-live="polite">&nbsp;</p>
+    <div class="tw">
+      <table class="vt" aria-labelledby="h-all">
+        <thead><tr>
+          <th scope="col" data-key="name" aria-sort="none"><button type="button">Game</button></th>
+          <th scope="col" data-key="hours" class="num" aria-sort="none"><button type="button">Hours</button></th>
+          <th scope="col" data-key="price_now" class="num" aria-sort="none"><button type="button">Price now</button></th>
+          <th scope="col" data-key="price_full" class="num" aria-sort="none"><button type="button">Full price</button></th>
+          <th scope="col" data-key="cost_per_hour" class="num" aria-sort="none"><button type="button">&#8377;/hour</button></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="more"><button class="btn ghost hidden" id="t-more" type="button">Show more</button></div>
+  </div>
+</div></section>
+</main>
+{{FOOTER}}
+<script src="/static/calc.js?v=12" defer></script>
+</body>
+</html>

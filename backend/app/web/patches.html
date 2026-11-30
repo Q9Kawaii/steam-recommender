@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam Patch Notes Feed — latest updates for the games you play</title>
+<meta name="description" content="The latest patch notes and updates for the Steam games you play most, newest first. Sign in to see your own games, or browse popular games.">
+<link rel="canonical" href="{{BASE_URL}}/patches">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0c0f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steam Game Recommender">
+<meta property="og:title" content="Steam Patch Notes Feed">
+<meta property="og:description" content="Latest patch notes for the Steam games you play, newest first.">
+<meta property="og:url" content="{{BASE_URL}}/patches">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/static/style.css?v=12">
+<link rel="stylesheet" href="/static/patches.css?v=1">
+<script src="/static/boot.js?v=13"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{HEADER}}
+<main id="main">
+<section class="sales-hero"><div class="wrap">
+  <h1 class="display sm" id="h1" tabindex="-1">Latest patch notes for the games you play</h1>
+  <p class="lead" id="pf-lead">Newest updates first. Sign in with Steam to see patches for your own most played games.</p>
+</div></section>
+<section aria-label="Patch notes"><div class="wrap">
+  <ul class="pf-chips" id="pf-chips" aria-label="Filter by game"></ul>
+  <p class="scount" id="pf-count" role="status" aria-live="polite">Loading patch notes&hellip;</p>
+  <ul class="pf-list" id="pf-list" aria-busy="true"><li class="pf-sk" aria-hidden="true"></li><li class="pf-sk" aria-hidden="true"></li><li class="pf-sk" aria-hidden="true"></li><li class="pf-sk" aria-hidden="true"></li></ul>
+  <noscript><p class="sub">The patch feed loads with JavaScript.</p></noscript>
+</div></section>
+</main>
+{{FOOTER}}
+<script src="/static/patches.js?v=1" defer></script>
+</body>
+</html>

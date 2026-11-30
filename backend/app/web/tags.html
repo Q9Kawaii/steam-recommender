@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam Sale Tags India — browse discounted games by genre</title>
+<meta name="description" content="Browse games on sale on Steam India by tag. See how many games are discounted per tag, the average discount and review score, and jump to the deals.">
+<link rel="canonical" href="{{BASE_URL}}/tags">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0c0f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steam Game Recommender">
+<meta property="og:title" content="Steam Sale Tags India">
+<meta property="og:description" content="Discounted Steam games by tag, with average discount and reviews.">
+<meta property="og:url" content="{{BASE_URL}}/tags">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/static/style.css?v=12">
+<link rel="stylesheet" href="/static/tags.css?v=1">
+<script src="/static/boot.js?v=13"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{HEADER}}
+<main id="main"><div class="wrap">
+  <h1 class="display sm">Browse sale games by tag</h1>
+  <p class="lead">Every tag with games on sale in India right now. Pick one to see the deals.</p>
+  <div class="tg-bar">
+    <div class="search"><label for="t-q">Search tags</label><input id="t-q" type="search" placeholder="Search tags" autocomplete="off" maxlength="60"></div>
+    <div class="fg"><label class="k" for="t-sort">Sort</label>
+      <select id="t-sort" class="pill"><option value="count">Most games</option><option value="disc">Biggest avg discount</option><option value="rev">Best reviewed</option><option value="taste">Your taste</option></select></div>
+  </div>
+  <p class="scount" id="t-count" role="status" aria-live="polite">Loading tags&hellip;</p>
+  <section id="t-mine" class="hidden" aria-labelledby="t-mine-h"><h2 id="t-mine-h">Your taste</h2><ul class="tg-grid" id="t-mine-grid"></ul></section>
+  <section aria-labelledby="t-all-h"><h2 id="t-all-h">All tags</h2><ul class="tg-grid" id="t-grid"></ul></section>
+  <noscript><p class="sub">Tags load with JavaScript. Browse the <a href="/sales">sales list</a> instead.</p></noscript>
+</div></main>
+{{FOOTER}}
+<script src="/static/tags.js?v=1" defer></script>
+</body>
+</html>

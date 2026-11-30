@@ -1,0 +1,14 @@
+.venv
+.env
+.env.*
+!.env.example
+.git
+**/__pycache__
+**/*.pyc
+backend/data
+backend/tests
+backend/scripts
+backend/pytest.ini
+backend/requirements-dev.txt
+deploy
+*.md

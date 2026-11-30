@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam Game Recommender - What to buy on sale next</title>
+<meta name="description" content="Sign in through Steam and get the best games on sale for you, ranked by your playtime, reviews and discount, with prices in INR.">
+<link rel="canonical" href="{{BASE_URL}}/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0c0f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steam Game Recommender">
+<meta property="og:title" content="Steam Game Recommender - What to buy on sale next">
+<meta property="og:description" content="The best Steam sale picks for your taste, so you buy games you will actually play.">
+<meta property="og:url" content="{{BASE_URL}}/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/static/style.css?v=12">
+<script src="/static/boot.js?v=13"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Signing in and getting picks costs nothing, and there are no ads. We link to the Steam store; you buy there, at Steam's price."}}, {"@type": "Question", "name": "Why do my game details need to be public?", "acceptedAnswer": {"@type": "Answer", "text": "Steam only shares your game list and playtime with apps when Game details is set to Public. If it is private you will see a short guide to switch it on, and you can set it back afterwards."}}, {"@type": "Question", "name": "How does the matching work?", "acceptedAnswer": {"@type": "Answer", "text": "We turn your playtime into a taste profile of tags, using a log scale so one 1,000-hour game does not drown out everything else. Each game on sale is scored on how well its tags fit that profile, how well it is reviewed and how deep the discount is."}}, {"@type": "Question", "name": "Are the prices in rupees?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Prices come from the Indian Steam store, so what you see is what you pay in INR, including the discount."}}, {"@type": "Question", "name": "How often is it updated?", "acceptedAnswer": {"@type": "Answer", "text": "Your library and picks refresh about once an hour. Game tags, prices and reviews are cached for up to a day so we stay inside Steam's request limits."}}, {"@type": "Question", "name": "Do you see my Steam password?", "acceptedAnswer": {"@type": "Answer", "text": "No. Sign in happens on Steam's own page. We only receive your public SteamID64. Details are in the privacy policy."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{HEADER}}
+<main id="main">
+
+<section class="hero" data-only="anon"><div class="wrap">
+  <div data-enter>
+    <p class="eyebrow"><i></i>Live Steam sales &middot; prices in INR</p>
+    <h1 class="display" id="h1">Stop buying games you&rsquo;ll <em>refund.</em></h1>
+    <p class="lead">Sign in with Steam. We read your playtime and rank what&rsquo;s on sale by how likely you are to love it, so every purchase is one you actually play.</p>
+    <div class="cta"><a class="btn" href="/auth/login">Sign in through Steam <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h12m-5-5l5 5-5 5"/></svg></a><a class="btn ghost" href="#deals">See today&rsquo;s best deals</a></div>
+    <ul class="facts"><li><b>Free</b>, no ads</li><li><b>Public game list</b> only</li><li><b>Never</b> your password</li></ul>
+  </div>
+  <div class="collage" id="collage" aria-hidden="true"><div class="tilt" id="tilt"></div>
+    <button class="btn ghost sm pause" id="pause" type="button" aria-pressed="false" aria-label="Pause the moving game art"><span class="p1">Pause</span><span class="p2">Play</span></button></div>
+</div></section>
+
+<section class="blk" id="how" data-only="anon"><div class="wrap">
+  <h2 class="h2">Three steps to your next buy</h2>
+  <p class="sub">No quiz, no scrolling through endless sale lists.</p>
+  <ol class="steps">
+    <li><h3>Sign in through Steam</h3><p>One click on Steam&rsquo;s own page. We get your public ID, never your password.</p></li>
+    <li><h3>We read your playtime</h3><p>The games you sink hours into shape your taste profile. Games you dropped after ten minutes barely count.</p></li>
+    <li><h3>Get ranked, on-sale picks</h3><p>Each pick shows a match percentage, the rupee price, the discount and a line on why it fits you.</p></li>
+  </ol>
+</div></section>
+
+<section class="dash" data-only="user" aria-label="Your profile"><div class="wrap">
+  <div class="who"><img id="d-avatar" src="data:," alt="Your Steam avatar" width="80" height="80"><div><div id="h1-slot"></div><p id="d-sub">Reading your library&hellip;</p></div></div>
+  <div id="dash-body">
+    <div class="stats">
+      <div class="stat"><b id="s-owned">&nbsp;</b><span>games owned</span></div>
+      <div class="stat"><b id="s-hours">&nbsp;</b><span>hours played</span></div>
+      <div class="stat"><b id="s-back">&nbsp;</b><span>of your library never played</span></div>
+      <div class="stat money"><b id="s-full">&nbsp;</b><span>library value at full price</span></div>
+      <div class="stat money"><b id="s-now">&nbsp;</b><span>if bought at today&rsquo;s prices</span></div>
+      <div class="stat money"><b id="s-cph">&nbsp;</b><span>per hour played</span></div>
+    </div>
+    <p class="statnote" id="s-note">&nbsp;</p>
+    <div class="two">
+      <div class="panel"><h2>Most played</h2><ol class="top5" id="top5"></ol></div>
+      <div class="panel"><h2>Your taste</h2><ul class="bars" id="bars" aria-label="Your top tags by playtime weight"></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section data-only="user" aria-labelledby="recs-h">
+  <div class="filters" role="region" aria-label="Filter picks"><div class="wrap">
+    <div class="fg"><label class="k" for="f-sort">Sort</label>
+      <select id="f-sort" class="pill"><option value="match">Best match</option><option value="price">Lowest price</option><option value="discount">Biggest discount</option><option value="reviews">Best reviewed</option></select></div>
+    <fieldset class="fg" data-group="max"><legend>Max price</legend>
+      <button class="pill" type="button" data-val="" aria-pressed="true">Any</button><button class="pill" type="button" data-val="200" aria-pressed="false">&#8377;200</button><button class="pill" type="button" data-val="500" aria-pressed="false">&#8377;500</button><button class="pill" type="button" data-val="1000" aria-pressed="false">&#8377;1000</button></fieldset>
+    <fieldset class="fg" data-group="disc"><legend>Min discount</legend>
+      <button class="pill" type="button" data-val="" aria-pressed="true">Any</button><button class="pill" type="button" data-val="50" aria-pressed="false">50%+</button><button class="pill" type="button" data-val="75" aria-pressed="false">75%+</button></fieldset>
+  </div></div>
+  <div class="wrap">
+    <div class="recs-head"><h2 class="h2" id="recs-h">Your picks on sale</h2><p id="count" role="status" aria-live="polite"></p></div>
+    <div id="recs-msg" role="alert"></div>
+    <ul class="grid" id="recs"></ul>
+    <div class="more"><button class="btn ghost hidden" id="more" type="button">Show more</button></div>
+  </div>
+</section>
+
+<section class="blk" id="deals"><div class="wrap">
+  <div class="head"><div><h2 class="h2">Best deals right now</h2><p class="sub">Live from the Steam store, in rupees. Biggest discounts first.</p></div><a class="btn ghost sm" id="all-sales" href="/sales">See all games on sale &rarr;</a></div>
+  <ul class="grid" id="deals-grid"><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li><li class="sk" aria-hidden="true"></li></ul>
+  <noscript><p class="sub">Deals load with JavaScript. Browse them on the <a href="https://store.steampowered.com/specials" rel="noopener">Steam specials page</a>.</p></noscript>
+</div></section>
+
+<section class="blk trust"><div class="wrap">
+  <h2 class="h2">Your library stays yours</h2>
+  <ul>
+    <li><b>Public data only</b><span>We read your game list and playtime, nothing else on your account.</span></li>
+    <li><b>No password, ever</b><span>You sign in on Steam&rsquo;s page. We only get your public SteamID64.</span></li>
+    <li><b>No ads or trackers</b><span>Cached for about an hour, deleted on request. <a href="/privacy">Read the privacy policy</a>.</span></li>
+  </ul>
+</div></section>
+
+<section class="blk" id="faq"><div class="wrap faq">
+  <h2 class="h2">Questions</h2>
+    <details><summary>Is it free?</summary><p>Yes. Signing in and getting picks costs nothing, and there are no ads. We link to the Steam store; you buy there, at Steam's price.</p></details>
+    <details><summary>Why do my game details need to be public?</summary><p>Steam only shares your game list and playtime with apps when Game details is set to Public. If it is private you will see a short guide to switch it on, and you can set it back afterwards.</p></details>
+    <details><summary>How does the matching work?</summary><p>We turn your playtime into a taste profile of tags, using a log scale so one 1,000-hour game does not drown out everything else. Each game on sale is scored on how well its tags fit that profile, how well it is reviewed and how deep the discount is.</p></details>
+    <details><summary>Are the prices in rupees?</summary><p>Yes. Prices come from the Indian Steam store, so what you see is what you pay in INR, including the discount.</p></details>
+    <details><summary>How often is it updated?</summary><p>Your library and picks refresh about once an hour. Game tags, prices and reviews are cached for up to a day so we stay inside Steam's request limits.</p></details>
+    <details><summary>Do you see my Steam password?</summary><p>No. Sign in happens on Steam's own page. We only receive your public SteamID64. Details are in the privacy policy.</p></details>
+</div></section>
+</main>
+{{FOOTER}}
+<script src="/static/app.js?v=13" defer></script>
+</body>
+</html>

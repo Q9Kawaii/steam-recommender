@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam Sale India — every game on sale right now</title>
+<meta name="description" content="Browse every game on sale on Steam India right now, with prices in rupees. Filter by price, discount, review score and tag, and sort by biggest discount, lowest price or best reviewed.">
+<link rel="canonical" href="{{BASE_URL}}/sales">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0c0f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steam Game Recommender">
+<meta property="og:title" content="Steam Sale India — every game on sale right now">
+<meta property="og:description" content="Every discounted Steam game in India, in rupees. Filter by price, discount, reviews and tag.">
+<meta property="og:url" content="{{BASE_URL}}/sales">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/static/style.css?v=12">
+<script src="/static/boot.js?v=13"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{HEADER}}
+<main id="main">
+<section class="sales-hero"><div class="wrap">
+  <h1 class="display sm" id="h1" tabindex="-1">Every game on sale in India right now</h1>
+  <p class="lead">Live from the Steam store, with prices in rupees. Filter by budget, discount, reviews or tag. Sign in to see how well each game matches your taste.</p>
+</div></section>
+
+<section class="sf" aria-label="Filter and sort sales"><div class="wrap">
+  <div class="sf-top">
+    <div class="search sf-search"><label for="s-q">Search games</label><input id="s-q" type="search" name="q" placeholder="Search by name" autocomplete="off" maxlength="100"></div>
+    <button class="pill sf-toggle" id="ftoggle" type="button" aria-expanded="false" aria-controls="fpanel">Filters<span id="fcount"></span></button>
+  </div>
+  <div class="sf-panel" id="fpanel">
+    <div class="fg"><label class="k" for="s-sort">Sort</label>
+      <select id="s-sort" class="pill"><option value="discount">Biggest discount</option><option value="price">Lowest price</option><option value="reviews">Best reviewed</option><option value="newest">Newest sales</option></select></div>
+    <fieldset class="fg" data-key="max_price"><legend>Max price</legend>
+      <button class="pill" type="button" data-val="" aria-pressed="true">Any</button><button class="pill" type="button" data-val="200" aria-pressed="false">&#8377;200</button><button class="pill" type="button" data-val="500" aria-pressed="false">&#8377;500</button><button class="pill" type="button" data-val="1000" aria-pressed="false">&#8377;1000</button><button class="pill" type="button" data-val="2000" aria-pressed="false">&#8377;2000</button></fieldset>
+    <fieldset class="fg" data-key="min_discount"><legend>Min discount</legend>
+      <button class="pill" type="button" data-val="" aria-pressed="true">Any</button><button class="pill" type="button" data-val="50" aria-pressed="false">50%+</button><button class="pill" type="button" data-val="75" aria-pressed="false">75%+</button><button class="pill" type="button" data-val="90" aria-pressed="false">90%+</button></fieldset>
+    <fieldset class="fg" data-key="min_reviews_pct"><legend>Min reviews</legend>
+      <button class="pill" type="button" data-val="" aria-pressed="true">Any</button><button class="pill" type="button" data-val="70" aria-pressed="false">70%+</button><button class="pill" type="button" data-val="80" aria-pressed="false">80%+</button><button class="pill" type="button" data-val="90" aria-pressed="false">90%+</button></fieldset>
+    <div class="fg"><label class="k" for="s-tag">Tag</label>
+      <select id="s-tag" class="pill"><option value="">All tags</option></select></div>
+    <label class="chk hidden" id="own-wrap"><input type="checkbox" id="s-own"><span>Hide games I own</span></label>
+    <button class="btn ghost sm hidden" id="fclear" type="button">Clear filters</button>
+  </div>
+</div></section>
+
+<section class="sres" aria-label="Sale results"><div class="wrap">
+  <p class="scount" id="count" role="status" aria-live="polite" tabindex="-1">Loading sales&hellip;</p>
+  <div id="s-msg" role="alert"></div>
+  <ul class="grid sgrid" id="sgrid" aria-busy="true"><li class="sk sale-sk" aria-hidden="true"></li><li class="sk sale-sk" aria-hidden="true"></li><li class="sk sale-sk" aria-hidden="true"></li><li class="sk sale-sk" aria-hidden="true"></li><li class="sk sale-sk" aria-hidden="true"></li><li class="sk sale-sk" aria-hidden="true"></li><li class="sk sale-sk" aria-hidden="true"></li><li class="sk sale-sk" aria-hidden="true"></li></ul>
+  <nav class="pager" id="pager" aria-label="Pagination"></nav>
+  <noscript><p class="sub">The sales list loads with JavaScript. You can also browse the <a href="https://store.steampowered.com/specials" rel="noopener">Steam specials page</a>.</p></noscript>
+</div></section>
+</main>
+{{FOOTER}}
+<script src="/static/sales.js?v=12" defer></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam Sale Calendar - Upcoming sales, fests and releases</title>
+<meta name="description" content="Upcoming Steam sales and fests with countdowns, games coming soon, and which wishlist games are on sale or releasing soon, with prices in rupees.">
+<link rel="canonical" href="{{BASE_URL}}/calendar">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0c0f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steam Game Recommender">
+<meta property="og:title" content="Steam Sale Calendar">
+<meta property="og:description" content="When is the next Steam sale, and what is on your wishlist?">
+<meta property="og:url" content="{{BASE_URL}}/calendar">
+<link rel="stylesheet" href="/static/style.css?v=12">
+<link rel="stylesheet" href="/static/calendar.css?v=1">
+<script src="/static/boot.js?v=13"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{HEADER}}
+<main id="main">
+<section class="blk"><div class="wrap">
+  <h1 class="display sm">Steam sale calendar</h1>
+  <p class="lead">Upcoming Steam sales and fests, new games on the way, and what on your wishlist is cheap or about to launch.</p>
+  <div class="cal-live" id="live" role="status" aria-live="polite">&nbsp;</div>
+
+  <h2 class="h2">Upcoming events</h2>
+  <ul class="cal-list" id="events"></ul>
+  <p class="fine" id="ev-note">&nbsp;</p>
+
+  <h2 class="h2">Coming soon on Steam</h2>
+  <ul class="cal-grid" id="soon"></ul>
+
+  <h2 class="h2">Your wishlist</h2>
+  <p class="note" data-only="anon">Sign in through Steam to see which wishlist games are on sale or releasing soon. <a class="btn sm" href="/auth/login">Sign in</a></p>
+  <div data-only="user">
+    <p class="note" id="w-msg" role="status">Loading your wishlist&hellip;</p>
+    <h3 class="h3">On sale from your wishlist</h3>
+    <ul class="cal-grid" id="w-sale"></ul>
+    <h3 class="h3">Releasing soon from your wishlist</h3>
+    <ul class="cal-grid" id="w-rel"></ul>
+  </div>
+</div></section>
+</main>
+{{FOOTER}}
+<script src="/static/calendar.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+{
+ "source": "https://partner.steamgames.com/doc/marketing/upcoming_events",
+ "fetched": "2026-11-30",
+ "note": "Dates as announced by Valve (inclusive, day granularity; actual start/end is usually 10AM Pacific). Autumn Sale 2027 is TBD and not listed.",
+ "events": [
+  {
+   "name": "Black Friday hub (Discounts & Events page)",
+   "start": "2026-11-26",
+   "end": "2026-11-30",
+   "type": "sale"
+  },
+  {
+   "name": "Winter Sale 2026",
+   "start": "2026-12-17",
+   "end": "2027-01-04",
+   "type": "sale"
+  },
+  {
+   "name": "Desktop Companion Fest",
+   "start": "2027-01-14",
+   "end": "2027-01-18",
+   "type": "fest"
+  },
+  {
+   "name": "Shop Keeper Fest",
+   "start": "2027-01-25",
+   "end": "2027-02-01",
+   "type": "fest"
+  },
+  {
+   "name": "Sheep Fest",
+   "start": "2027-02-04",
+   "end": "2027-02-08",
+   "type": "fest"
+  },
+  {
+   "name": "Couch Co-Op Fest",
+   "start": "2027-02-08",
+   "end": "2027-02-15",
+   "type": "fest"
+  },
+  {
+   "name": "Next Fest (February)",
+   "start": "2027-02-22",
+   "end": "2027-03-01",
+   "type": "nextfest"
+  },
+  {
+   "name": "Rhythm Fest",
+   "start": "2027-03-08",
+   "end": "2027-03-15",
+   "type": "fest"
+  },
+  {
+   "name": "Spring Sale 2027",
+   "start": "2027-03-18",
+   "end": "2027-03-25",
+   "type": "sale"
+  },
+  {
+   "name": "Dinos vs. Robots Fest",
+   "start": "2027-03-29",
+   "end": "2027-04-05",
+   "type": "fest"
+  },
+  {
+   "name": "Racing Fest",
+   "start": "2027-04-12",
+   "end": "2027-04-19",
+   "type": "fest"
+  },
+  {
+   "name": "Witch Fest",
+   "start": "2027-04-22",
+   "end": "2027-04-26",
+   "type": "fest"
+  },
+  {
+   "name": "Fighting Fest",
+   "start": "2027-04-26",
+   "end": "2027-05-03",
+   "type": "fest"
+  },
+  {
+   "name": "Real-Time Strategy Fest",
+   "start": "2027-05-10",
+   "end": "2027-05-17",
+   "type": "fest"
+  },
+  {
+   "name": "Mountaineering Fest",
+   "start": "2027-05-31",
+   "end": "2027-06-03",
+   "type": "fest"
+  },
+  {
+   "name": "Next Fest (June)",
+   "start": "2027-06-14",
+   "end": "2027-06-21",
+   "type": "nextfest"
+  },
+  {
+   "name": "Summer Sale 2027",
+   "start": "2027-06-24",
+   "end": "2027-07-08",
+   "type": "sale"
+  }
+ ]
+}

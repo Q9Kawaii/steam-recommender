@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy - Steam Game Recommender</title>
+<meta name="description" content="What Steam Game Recommender stores (your SteamID64 and a session cookie), why, how long, and how to delete it.">
+<link rel="canonical" href="{{BASE_URL}}/privacy">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0c0f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steam Game Recommender">
+<meta property="og:title" content="Privacy Policy - Steam Game Recommender">
+<meta property="og:description" content="What we store, why, and how to delete it.">
+<meta property="og:url" content="{{BASE_URL}}/privacy">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/static/style.css?v=12">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{HEADER}}
+<main id="main"><div class="wrap prose">
+  <h1>Privacy Policy</h1>
+  <p class="lead">Short version: we keep the minimum needed to recommend games, and we never sell it.</p>
+
+  <h2>What we store</h2>
+  <ul>
+    <li><strong>Your SteamID64</strong>, a public identifier returned when you sign in through Steam. We never see your Steam password.</li>
+    <li><strong>A session cookie</strong> (signed, HttpOnly) that keeps you logged in for up to 30 days.</li>
+    <li><strong>Cached copies of your public data</strong> from the Steam Web API: your game list with playtime, and your display name and avatar. This is only readable if you set Game details to Public.</li>
+    <li><strong>Cached public game data</strong> (tags, prices, reviews) that is the same for every user.</li>
+  </ul>
+
+  <h2>Why</h2>
+  <p>To work out which games on sale match your taste, and to stay inside Steam API rate limits by caching.</p>
+
+  <h2>How long</h2>
+  <ul>
+    <li>Your library and profile are cached for about 1 hour, and your recommendation list for about 1 hour, then they expire.</li>
+    <li>Public game data is cached for up to 24 hours (tags up to 7 days).</li>
+    <li>The session cookie lasts 30 days or until you log out.</li>
+  </ul>
+
+  <h2>Sharing</h2>
+  <p>We do not sell, rent or share your data. We use no advertising or analytics trackers. Requests to Steam (and SteamSpy as a fallback) contain only the identifiers needed to fetch public data.</p>
+
+  <h2>Deleting your data</h2>
+  <p>Click <a href="/auth/logout">Log out</a> to clear your session cookie. To have any cached data tied to your SteamID64 removed immediately, email us at
+  <a href="mailto:yashdingar17@gmail.com">yashdingar17@gmail.com</a>. Cached entries also expire on their own as listed above.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about privacy or your data: <a href="mailto:yashdingar17@gmail.com">yashdingar17@gmail.com</a>.</p>
+</div></main>
+{{FOOTER}}
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+{{ROBOTS}}
+<link rel="canonical" href="{{CANON}}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0c0f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steam Game Recommender">
+<meta property="og:title" content="{{TITLE}}" id="og-title">
+<meta property="og:description" content="{{DESC}}" id="og-desc">
+<meta property="og:url" content="{{CANON}}">
+{{OG_IMAGE_TAG}}
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/static/style.css?v=12">
+<script src="/static/boot.js?v=13"></script>
+</head>
+<body data-appid="{{APPID}}">
+<a class="skip" href="#main">Skip to content</a>
+{{HEADER}}
+<main id="main">
+<div class="wrap game">
+  <p class="crumb"><a href="/sales">&larr; Games on sale</a></p>
+  <section class="ghead" aria-labelledby="h1">
+    <div class="gmedia"><img id="g-img" src="{{IMG_SRC}}" alt="" width="460" height="215" decoding="async"></div>
+    <div class="ginfo">
+      <h1 class="display sm" id="h1" tabindex="-1">{{H1}}</h1>
+      <p class="gdesc" id="g-desc">{{DESC_TEXT}}</p>
+      <div class="gbuy">
+        <div class="price" id="g-price"><span class="now">&nbsp;</span></div>
+        <p class="rv" id="g-rev">&nbsp;</p>
+      </div>
+      <ul class="gbadges" id="g-badges" aria-label="Your status for this game"></ul>
+      <a class="btn" id="g-steam" href="{{STEAM_URL}}" target="_blank" rel="noopener">View on Steam</a>
+    </div>
+  </section>
+  <div id="g-msg" role="alert"></div>
+
+  <div class="two even gcharts" id="g-charts">
+    <section class="panel cpanel" aria-labelledby="pl-h">
+      <h2 id="pl-h">Current players</h2>
+      <p class="big" id="pl-now">&nbsp;</p>
+      <p class="note" id="pl-sum">&nbsp;</p>
+      <div class="chart" id="pl-chart"><div class="chart-sk" aria-hidden="true"></div></div>
+    </section>
+    <section class="panel cpanel" aria-labelledby="pr-h">
+      <h2 id="pr-h">Price history (INR)</h2>
+      <p class="big" id="pr-now">&nbsp;</p>
+      <p class="note" id="pr-sum">&nbsp;</p>
+      <div class="chart" id="pr-chart"><div class="chart-sk" aria-hidden="true"></div></div>
+    </section>
+  </div>
+
+  <section class="gtags" aria-labelledby="tg-h">
+    <h2 id="tg-h">Tags</h2>
+    <ul class="taglinks" id="g-tags"></ul>
+  </section>
+
+  <div class="two even gnews">
+    <section class="panel npanel" aria-labelledby="pt-h">
+      <h2 id="pt-h">Latest patches</h2>
+      <ul class="plist" id="g-patches"><li class="psk" aria-hidden="true"></li><li class="psk" aria-hidden="true"></li><li class="psk" aria-hidden="true"></li></ul>
+    </section>
+    <section class="panel npanel" aria-labelledby="nw-h">
+      <h2 id="nw-h">News</h2>
+      <ul class="plist" id="g-news"><li class="psk" aria-hidden="true"></li><li class="psk" aria-hidden="true"></li><li class="psk" aria-hidden="true"></li></ul>
+    </section>
+  </div>
+  <noscript><p class="sub">Price and player charts, patch notes and news load with JavaScript. You can also see this game on <a href="{{STEAM_URL}}" rel="noopener">Steam</a>.</p></noscript>
+</div>
+</main>
+{{FOOTER}}
+<script src="/static/game.js?v=12" defer></script>
+</body>
+</html>
