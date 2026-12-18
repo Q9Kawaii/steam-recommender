@@ -189,6 +189,11 @@ details p{margin:0 0 20px;color:var(--muted);max-width:68ch}
 footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);font-size:.9rem;margin-top:auto}
 footer p{margin:4px 0}
 footer a{color:var(--text)}
+.visitors{display:flex;align-items:center;gap:10px;min-height:28px;margin-top:14px!important;color:var(--text);font-size:.9rem}
+.visitors b{font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)}
+.vdot{flex:none;width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:vpulse 2s infinite}
+@keyframes vpulse{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+@media (prefers-reduced-motion:reduce){.vdot{animation:none}}
 
 /* prose (privacy) */
 .prose{max-width:760px;padding-top:56px;padding-bottom:72px}

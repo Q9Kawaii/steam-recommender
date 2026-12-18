@@ -14,7 +14,7 @@
 <meta property="og:description" content="What we store, why, and how to delete it.">
 <meta property="og:url" content="{{BASE_URL}}/privacy">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="/static/style.css?v=12">
+<link rel="stylesheet" href="/static/style.css?v=13">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,6 +27,7 @@
   <ul>
     <li><strong>Your SteamID64</strong>, a public identifier returned when you sign in through Steam. We never see your Steam password.</li>
     <li><strong>A session cookie</strong> (signed, HttpOnly) that keeps you logged in for up to 30 days.</li>
+    <li><strong>An anonymous visitor cookie</strong> (<code>sr_vid</code>, a random ID, HttpOnly, 1 year) set only to count unique visitors. It is not linked to your SteamID, IP address or anything else.</li>
     <li><strong>Cached copies of your public data</strong> from the Steam Web API: your game list with playtime, and your display name and avatar. This is only readable if you set Game details to Public.</li>
     <li><strong>Cached public game data</strong> (tags, prices, reviews) that is the same for every user.</li>
   </ul>

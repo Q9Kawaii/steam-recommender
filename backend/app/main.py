@@ -15,7 +15,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from itsdangerous import BadSignature, URLSafeTimedSerializer
 
-from . import cache, calendar_page, config, game, history, openid, recommender, sales, steam, warm
+from . import cache, calendar_page, config, game, history, openid, recommender, sales, steam, visitors, warm
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -48,6 +48,8 @@ SALES_RATE_LIMIT = 60    # /api/sales: public and memory-served, so a looser lim
 SALES_PREFIX = "/api/sales"
 GAME_RATE_LIMIT = 60     # /api/game/{appid}: own bucket, 60 per minute per IP
 GAME_PREFIX = ("/api/game", "/api/calendar", "/api/wishlist")
+VIS_RATE_LIMIT = 30      # /api/ping + /api/visitors: own bucket
+VIS_PREFIX = ("/api/ping", "/api/visitors")
 _hits: dict[str, deque] = {}
 
 CSP = ("default-src 'self'; img-src 'self' data: https://*.steamstatic.com "
@@ -74,10 +76,10 @@ def _rate_limited(ip: str, limit: int = RATE_LIMIT) -> bool:
 async def _guards(request: Request, call_next):
     path = request.url.path
     bucket = ("strict" if path.startswith(RATE_PREFIXES) else "sales" if path.startswith(SALES_PREFIX)
-              else "game" if path.startswith(GAME_PREFIX) else None)
+              else "game" if path.startswith(GAME_PREFIX) else "vis" if path.startswith(VIS_PREFIX) else None)
     if bucket:
         ip = request.client.host if request.client else "unknown"
-        limit = {"strict": RATE_LIMIT, "sales": SALES_RATE_LIMIT, "game": GAME_RATE_LIMIT}[bucket]
+        limit = {"strict": RATE_LIMIT, "sales": SALES_RATE_LIMIT, "game": GAME_RATE_LIMIT, "vis": VIS_RATE_LIMIT}[bucket]
         if _rate_limited(f"{bucket}:{ip}", limit):
             return JSONResponse({"error": "rate_limited", "detail": "Too many requests; slow down."},
                                 status_code=429, headers={"Retry-After": str(int(RATE_WINDOW))})
@@ -297,7 +299,9 @@ WEB = Path(__file__).parent / "web"
 FOOTER = """<footer><div class="wrap">
 <p><a href="https://store.steampowered.com/" rel="noopener">Powered by Steam</a> &middot; <a href="/privacy">Privacy policy</a></p>
 <p>Not affiliated with or endorsed by Valve Corporation. Steam is a trademark of Valve.</p>
-</div></footer>"""
+<p id="visitors" class="visitors" aria-live="off"><span class="vdot" aria-hidden="true"></span><span><b data-v="live">&mdash;</b> online now &middot; <b data-v="week">&mdash;</b> this week &middot; <b data-v="month">&mdash;</b> this month &middot; <b data-v="year">&mdash;</b> this year</span></p>
+</div></footer>
+<script src="/static/visitors.js?v=1" defer></script>"""
 PUBLIC_PATHS = ["/", "/sales", "/patches", "/calculator", "/calendar", "/privacy", "/tags"]
 
 # Single place to add site-wide nav items (later: /calendar, /tags once those pages exist).
@@ -341,6 +345,7 @@ async def sales_page():
 
 
 calendar_page.register(app, current_steamid)
+visitors.register(app)
 
 
 @app.get("/calendar", response_class=HTMLResponse)
