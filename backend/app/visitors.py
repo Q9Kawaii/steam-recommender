@@ -28,6 +28,9 @@ def _conn() -> sqlite3.Connection:
     if str(path) not in _ready:
         c.execute("CREATE TABLE IF NOT EXISTS visitor_days(vid TEXT, day TEXT, PRIMARY KEY(vid, day))")
         c.execute("CREATE TABLE IF NOT EXISTS visitor_live(vid TEXT PRIMARY KEY, last_seen INTEGER)")
+        # Every visitor ever seen, kept for the all-time unique count (visitor_days is pruned).
+        c.execute("CREATE TABLE IF NOT EXISTS visitor_all(vid TEXT PRIMARY KEY)")
+        c.execute("INSERT OR IGNORE INTO visitor_all(vid) SELECT DISTINCT vid FROM visitor_days")
         c.commit()
         _ready.add(str(path))
     return c
@@ -43,6 +46,7 @@ def _record(vid: str) -> None:
     c = _conn()
     try:
         c.execute("INSERT OR IGNORE INTO visitor_days(vid, day) VALUES(?, ?)", (vid, _today()))
+        c.execute("INSERT OR IGNORE INTO visitor_all(vid) VALUES(?)", (vid,))
         c.execute("INSERT INTO visitor_live(vid, last_seen) VALUES(?, ?) "
                   "ON CONFLICT(vid) DO UPDATE SET last_seen=excluded.last_seen", (vid, now))
         if now - _last_prune > 3600:
@@ -65,6 +69,7 @@ def _count() -> dict:
         for name, days in (("week", 7), ("month", 30), ("year", 365)):
             since = (today - timedelta(days=days - 1)).strftime("%Y-%m-%d")
             out[name] = c.execute("SELECT COUNT(DISTINCT vid) FROM visitor_days WHERE day >= ?", (since,)).fetchone()[0]
+        out["unique"] = c.execute("SELECT COUNT(*) FROM visitor_all").fetchone()[0]
         return out
     finally:
         c.close()

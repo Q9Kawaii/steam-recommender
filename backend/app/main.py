@@ -299,9 +299,9 @@ WEB = Path(__file__).parent / "web"
 FOOTER = """<footer><div class="wrap">
 <p><a href="https://store.steampowered.com/" rel="noopener">Powered by Steam</a> &middot; <a href="/privacy">Privacy policy</a></p>
 <p>Not affiliated with or endorsed by Valve Corporation. Steam is a trademark of Valve.</p>
-<p id="visitors" class="visitors" aria-live="off"><span class="vdot" aria-hidden="true"></span><span><b data-v="live">&mdash;</b> online now &middot; <b data-v="week">&mdash;</b> this week &middot; <b data-v="month">&mdash;</b> this month &middot; <b data-v="year">&mdash;</b> this year</span></p>
+<p id="visitors" class="visitors" aria-live="off"><span class="vdot" aria-hidden="true"></span><span><b data-v="live">&mdash;</b> online now &middot; <b data-v="week">&mdash;</b> this week &middot; <b data-v="month">&mdash;</b> this month &middot; <b data-v="year">&mdash;</b> this year &middot; <b data-v="unique">&mdash;</b> unique</span></p>
 </div></footer>
-<script src="/static/visitors.js?v=1" defer></script>"""
+<script src="/static/visitors.js?v=2" defer></script>"""
 PUBLIC_PATHS = ["/", "/sales", "/patches", "/calculator", "/calendar", "/privacy", "/tags"]
 
 # Single place to add site-wide nav items (later: /calendar, /tags once those pages exist).

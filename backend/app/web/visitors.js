@@ -3,7 +3,7 @@
   if (!strip) return;
   var fmt = new Intl.NumberFormat("en-IN");
   function fill(d) {
-    ["live", "week", "month", "year"].forEach(function (k) {
+    ["live", "week", "month", "year", "unique"].forEach(function (k) {
       var el = strip.querySelector('[data-v="' + k + '"]');
       if (el && typeof d[k] === "number") el.textContent = fmt.format(d[k]);
     });
