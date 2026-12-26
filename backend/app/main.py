@@ -298,6 +298,7 @@ async def api_patches(steamid: str = Depends(current_steamid)):
 WEB = Path(__file__).parent / "web"
 FOOTER = """<footer><div class="wrap">
 <p><a href="https://store.steampowered.com/" rel="noopener">Powered by Steam</a> &middot; <a href="/privacy">Privacy policy</a></p>
+<p>Products: <a href="https://www.yashdingar.in/notes">Notes</a> &middot; <a href="https://www.yashdingar.in/news">Update yourself</a> &middot; <a href="https://www.yashdingar.in/design">Design</a> &middot; <a href="https://q9kawaii.github.io/UniDrive/" rel="noopener">UniDrive</a> &middot; <a href="https://q9kawaii.github.io/speed-combine/" rel="noopener">Speed Combine</a></p>
 <p>Not affiliated with or endorsed by Valve Corporation. Steam is a trademark of Valve.</p>
 <p id="visitors" class="visitors" aria-live="off"><span class="vdot" aria-hidden="true"></span><span><b data-v="live">&mdash;</b> online now &middot; <b data-v="week">&mdash;</b> this week &middot; <b data-v="month">&mdash;</b> this month &middot; <b data-v="year">&mdash;</b> this year &middot; <b data-v="unique">&mdash;</b> unique</span></p>
 </div></footer>
