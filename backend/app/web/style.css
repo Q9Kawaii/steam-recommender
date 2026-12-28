@@ -25,6 +25,9 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(10,12,15,.92);backdr
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;letter-spacing:-.01em;color:var(--text);text-decoration:none;min-height:44px}
 .brand svg{width:28px;height:28px;flex:none}
+.brandbox{display:flex;align-items:center;gap:8px}
+.by{color:var(--muted);font-size:.85rem;text-decoration:none;white-space:nowrap;padding:12px 0}.by:hover{color:var(--text);text-decoration:underline}
+@media (max-width:1000px){.brandbox{display:grid;gap:0}.brandbox .brand{min-height:32px}.by{padding:0 0 6px 38px}}
 .nav{display:flex;align-items:center;gap:clamp(8px,2vw,22px)}
 .nav a.l{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 4px;min-height:44px;display:inline-flex;align-items:center;position:relative}
 .nav a.l::after{content:"";position:absolute;left:4px;right:4px;bottom:8px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}

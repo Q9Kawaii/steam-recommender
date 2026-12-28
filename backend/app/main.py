@@ -300,15 +300,19 @@ FOOTER = """<footer><div class="wrap">
 <p><a href="https://store.steampowered.com/" rel="noopener">Powered by Steam</a> &middot; <a href="/privacy">Privacy policy</a></p>
 <p>Products: <a href="https://www.yashdingar.in/notes">Notes</a> &middot; <a href="https://www.yashdingar.in/news">Update yourself</a> &middot; <a href="https://www.yashdingar.in/design">Design</a> &middot; <a href="https://www.yashdingar.in/testperipherals">Test peripherals</a> &middot; <a href="https://q9kawaii.github.io/UniDrive/" rel="noopener">UniDrive</a> &middot; <a href="https://q9kawaii.github.io/speed-combine/" rel="noopener">Speed Combine</a></p>
 <p>Not affiliated with or endorsed by Valve Corporation. Steam is a trademark of Valve.</p>
-<p id="visitors" class="visitors" aria-live="off"><span class="vdot" aria-hidden="true"></span><span><b data-v="live">&mdash;</b> online now &middot; <b data-v="week">&mdash;</b> this week &middot; <b data-v="month">&mdash;</b> this month &middot; <b data-v="year">&mdash;</b> this year &middot; <b data-v="unique">&mdash;</b> unique</span></p>
-</div></footer>
-<script src="/static/visitors.js?v=2" defer></script>"""
+<p>&copy; <a href="https://www.yashdingar.in">Yash Dingar</a></p>
+</div></footer>"""
+# Visitor counts hidden for now. To bring them back, put these two lines back in FOOTER
+# (the first before </div></footer>, the second after it).
+# <p id="visitors" class="visitors" aria-live="off"><span class="vdot" aria-hidden="true"></span><span><b data-v="live">&mdash;</b> online now &middot; <b data-v="week">&mdash;</b> this week &middot; <b data-v="month">&mdash;</b> this month &middot; <b data-v="year">&mdash;</b> this year &middot; <b data-v="unique">&mdash;</b> unique</span></p>
+# <script src="/static/visitors.js?v=2" defer></script>
 PUBLIC_PATHS = ["/", "/sales", "/patches", "/calculator", "/calendar", "/privacy", "/tags"]
 
 # Single place to add site-wide nav items (later: /calendar, /tags once those pages exist).
 NAV_ITEMS = [("/", "Picks"), ("/sales", "Sales"), ("/patches", "Patches"),("/calculator", "Calculator"), ("/calendar", "Calendar"), ("/tags", "Tags")]
 BRAND = ('<a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#c8f03c"/>'
-         '<path d="M16 5l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#0a0c0f"/></svg><span>Steam Game Recommender</span></a>')
+         '<path d="M16 5l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#0a0c0f"/></svg><span>Steam Game Recommender</span></a>'
+         '<a class="by" href="https://www.yashdingar.in">by Yash Dingar</a>')
 ACCOUNT = ('<div class="acct"><a class="btn sm" data-only="anon" href="/auth/login">Sign in</a>'
            '<div id="user" class="user" data-only="user"><img id="avatar" src="data:," alt="Your Steam avatar" width="36" height="36">'
            '<span id="uname"></span><a href="/auth/logout">Log out</a></div></div>')
@@ -317,7 +321,7 @@ ACCOUNT = ('<div class="acct"><a class="btn sm" data-only="anon" href="/auth/log
 def render_header(path: str, account: bool = True) -> str:
     cur = ' aria-current="page"'
     links = "".join(f'<li><a href="{href}"{cur if href == path else ""}>{label}</a></li>' for href, label in NAV_ITEMS)
-    return (f'<header class="top"><div class="wrap">{BRAND}'
+    return (f'<header class="top"><div class="wrap"><div class="brandbox">{BRAND}</div>'
             f'<nav class="sitenav" aria-label="Main"><ul>{links}</ul></nav>{ACCOUNT if account else ""}</div></header>')
 
 from . import tags_page  # noqa: E402

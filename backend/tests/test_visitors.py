@@ -11,7 +11,9 @@ def test_ping_cookie_and_counts():
     r2 = c.post("/api/ping")  # cookie reused: no new Set-Cookie
     assert r2.status_code == 204 and "set-cookie" not in r2.headers
     assert c.get("/api/visitors").json() == {"live": 1, "week": 1, "month": 1, "year": 1, "unique": 1}
-    assert "visitors.js" in c.get("/privacy").text
+    # Counts are hidden for now (see FOOTER in main.py). Restore this check when they come back.
+    # assert "visitors.js" in c.get("/privacy").text
+    assert "visitors.js" not in c.get("/privacy").text
 
 
 def test_bot_not_counted():
