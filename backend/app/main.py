@@ -298,7 +298,7 @@ async def api_patches(steamid: str = Depends(current_steamid)):
 WEB = Path(__file__).parent / "web"
 FOOTER = """<footer><div class="wrap">
 <p><a href="https://store.steampowered.com/" rel="noopener">Powered by Steam</a> &middot; <a href="/privacy">Privacy policy</a></p>
-<p>Products: <a href="https://www.yashdingar.in/notes">Notes</a> &middot; <a href="https://www.yashdingar.in/news">Update yourself</a> &middot; <a href="https://www.yashdingar.in/design">Design</a> &middot; <a href="https://www.yashdingar.in/testperipherals">Test peripherals</a> &middot; <a href="https://unidrive.yashdingar.in/" rel="noopener">UniDrive</a> &middot; <a href="https://speedcombine.yashdingar.in/" rel="noopener">Speed Combine</a></p>
+<p>Products: <a href="https://www.yashdingar.in/notes">Notes</a> &middot; <a href="https://www.yashdingar.in/news">Update yourself</a> &middot; <a href="https://www.yashdingar.in/design">Design</a> &middot; <a href="https://games.yashdingar.in">Play games</a> &middot; <a href="https://www.yashdingar.in/testperipherals">Test peripherals</a> &middot; <a href="https://unidrive.yashdingar.in/" rel="noopener">UniDrive</a> &middot; <a href="https://speedcombine.yashdingar.in/" rel="noopener">Speed Combine</a></p>
 <p>Not affiliated with or endorsed by Valve Corporation. Steam is a trademark of Valve.</p>
 <p>&copy; <a href="https://www.yashdingar.in">Yash Dingar</a></p>
 </div></footer>"""
